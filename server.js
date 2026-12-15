@@ -1,3 +1,4 @@
+const cartRoutes = require("./routes/cartRoutes");
 const express = require("express");
 const mongoose = require("mongoose");
 const dotenv = require("dotenv");
@@ -11,6 +12,7 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use("/api/cart", cartRoutes);
 
 app.get("/", (req, res) => {
     res.send("E-Commerce API is running!");
